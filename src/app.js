@@ -1,13 +1,18 @@
 const express = require('express');
 const cors = require('cors');
+const swaggerUi = require('swagger-ui-express'); // <-- Importar Swagger UI
+const swaggerSpecs = require('./config/swagger'); // <-- Importar Specs
 const pool = require('./config/db');
-const tareasRoutes = require('./routes/tareasroutes'); // <-- Importar rutas
+const tareasRoutes = require('./routes/tareasRoutes');
 
 const app = express();
 
 // Middlewares
 app.use(cors());
 app.use(express.json());
+
+// 🚀 Montar la interfaz gráfica de Swagger en /api-docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 
 // Ruta de salud existente
 app.get('/api/health', async (req, res) => {
@@ -20,6 +25,6 @@ app.get('/api/health', async (req, res) => {
 });
 
 // Vinculación de las rutas del CRUD
-app.use('/api/tareas', tareasRoutes); // <-- Registrar rutas
+app.use('/api/tareas', tareasRoutes);
 
 module.exports = app;
